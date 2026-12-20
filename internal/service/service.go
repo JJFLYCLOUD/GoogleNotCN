@@ -147,9 +147,15 @@ func sleepCtx(ctx context.Context, d time.Duration) error {
 	}
 }
 
-// NextHourlySlot returns the next UTC hour boundary strictly after now.
-func NextHourlySlot(now time.Time) time.Time {
-	return now.UTC().Truncate(time.Hour).Add(time.Hour)
+// NextIntervalSlot returns the first 1-hour slot strictly after now in the
+// sequence anchored at anchor. Missed slots are skipped, never caught up.
+func NextIntervalSlot(anchor, now time.Time) time.Time {
+	slot := anchor
+	if !slot.After(now) {
+		steps := now.Sub(slot)/time.Hour + 1
+		slot = slot.Add(steps * time.Hour)
+	}
+	return slot.UTC()
 }
 
 func (s *Service) regionLabel() string {
@@ -303,10 +309,52 @@ func (s *Service) runFamilyRound(ctx context.Context, family network.Family, pla
 	return nil
 }
 
-// RunForever blocks until ctx is cancelled. It waits for the next UTC hour
-// boundary, applies a random 0-180 second jitter, resolves one target for the
-// round (explicit region or public IPv4 auto location), runs each reachable
-// family sequentially, and once per day (when due) syncs upstream data.
+// runScheduledRound executes one correction round for every reachable family.
+func (s *Service) runScheduledRound(ctx context.Context) {
+	families := s.activeFamilies(ctx)
+	if ctx.Err() != nil {
+		return
+	}
+	if len(families) == 0 {
+		s.logger.Error("no IP family is reachable; skipping this round")
+		return
+	}
+	var plan target.Result
+	planReady := false
+	if s.cfg.roundOverride != nil {
+		planReady = true
+	} else {
+		var planErr error
+		plan, planErr = s.resolveTarget(ctx)
+		if planErr != nil {
+			if ctx.Err() != nil {
+				return
+			}
+			s.logger.Error("resolve correction target failed; skipping all families this round", "mode", s.regionLabel(), "err", planErr)
+		} else {
+			planReady = true
+		}
+	}
+	if !planReady {
+		return
+	}
+	for _, family := range families {
+		if ctx.Err() != nil {
+			return
+		}
+		if err := s.runFamilyRound(ctx, family, plan); err != nil {
+			if ctx.Err() != nil {
+				return
+			}
+			s.logger.Error("correction round failed", "family", string(family), "err", err)
+		}
+	}
+}
+
+// RunForever blocks until ctx is cancelled. It starts with an immediate
+// correction round (no wait or jitter), then runs again approximately every
+// hour from the first round's start time with 0-180 seconds of jitter. Once per
+// day (when due) it syncs upstream data.
 func (s *Service) RunForever(ctx context.Context) error {
 	defer s.clients.CloseAll()
 	lock, err := state.AcquireLock(s.cfg.State.Path("service.lock"))
@@ -325,11 +373,21 @@ func (s *Service) RunForever(ctx context.Context) error {
 		return nil
 	}
 
+	// The startup round runs immediately, without waiting for a slot and
+	// without jitter.
+	startSlot := s.now()
+	s.logger.Info("running immediate startup round")
+	s.runScheduledRound(ctx)
+	if ctx.Err() != nil {
+		return nil
+	}
+	slot := startSlot.Add(time.Hour)
+
 	for {
 		now := s.now()
-		slot := NextHourlySlot(now)
+		slot = NextIntervalSlot(slot, now)
 		wait := slot.Sub(now)
-		s.logger.Info("waiting for next hourly slot", "slot", slot.Format(time.RFC3339), "wait", wait.Round(time.Second).String())
+		s.logger.Info("waiting for next scheduled round", "slot", slot.Format(time.RFC3339), "wait", wait.Round(time.Second).String())
 		if err := s.sleep(ctx, wait); err != nil {
 			if ctx.Err() != nil {
 				return nil
@@ -340,8 +398,8 @@ func (s *Service) RunForever(ctx context.Context) error {
 			return nil
 		}
 		jitter := s.rng.Intn(MaxJitterSeconds-MinJitterSeconds+1) + MinJitterSeconds
-		s.logger.Info("hourly slot reached; applying jitter", "slot", slot.Format(time.RFC3339), "jitter_seconds", jitter)
 		if jitter > 0 {
+			s.logger.Info("scheduled round reached; applying jitter", "slot", slot.Format(time.RFC3339), "jitter_seconds", jitter)
 			if err := s.sleep(ctx, time.Duration(jitter)*time.Second); err != nil {
 				if ctx.Err() != nil {
 					return nil
@@ -352,47 +410,12 @@ func (s *Service) RunForever(ctx context.Context) error {
 		if ctx.Err() != nil {
 			return nil
 		}
-		families := s.activeFamilies(ctx)
-		if ctx.Err() != nil {
-			return nil
-		}
-		if len(families) == 0 {
-			s.logger.Error("no IP family is reachable; skipping this hourly round")
-		} else {
-			var plan target.Result
-			planReady := false
-			if s.cfg.roundOverride != nil {
-				planReady = true
-			} else {
-				var planErr error
-				plan, planErr = s.resolveTarget(ctx)
-				if planErr != nil {
-					if ctx.Err() != nil {
-						return nil
-					}
-					s.logger.Error("resolve correction target failed; skipping all families this hour", "mode", s.regionLabel(), "err", planErr)
-				} else {
-					planReady = true
-				}
-			}
-			if planReady {
-				for _, family := range families {
-					if ctx.Err() != nil {
-						return nil
-					}
-					if err := s.runFamilyRound(ctx, family, plan); err != nil {
-						if ctx.Err() != nil {
-							return nil
-						}
-						s.logger.Error("correction round failed", "family", string(family), "err", err)
-					}
-				}
-			}
-		}
+		s.runScheduledRound(ctx)
 		if ctx.Err() != nil {
 			return nil
 		}
 		s.syncIfDue(ctx)
+		slot = slot.Add(time.Hour)
 	}
 }
 

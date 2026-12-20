@@ -19,30 +19,33 @@ import (
 
 func quiet() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }
 
-func TestNextHourlySlot(t *testing.T) {
+func TestNextIntervalSlot(t *testing.T) {
+	anchor := time.Date(2026, 12, 20, 10, 23, 0, 0, time.UTC)
 	cases := []struct {
 		now, want time.Time
 	}{
-		{time.Date(2026, 12, 20, 10, 0, 0, 0, time.UTC), time.Date(2026, 12, 20, 11, 0, 0, 0, time.UTC)},
-		{time.Date(2026, 12, 20, 10, 0, 1, 0, time.UTC), time.Date(2026, 12, 20, 11, 0, 0, 0, time.UTC)},
-		{time.Date(2026, 12, 20, 10, 59, 59, 0, time.UTC), time.Date(2026, 12, 20, 11, 0, 0, 0, time.UTC)},
-		{time.Date(2026, 12, 20, 23, 30, 0, 0, time.UTC), time.Date(2026, 12, 21, 0, 0, 0, 0, time.UTC)},
+		{anchor, time.Date(2026, 12, 20, 11, 23, 0, 0, time.UTC)},
+		{anchor.Add(time.Second), time.Date(2026, 12, 20, 11, 23, 0, 0, time.UTC)},
+		{time.Date(2026, 12, 20, 11, 22, 59, 0, time.UTC), time.Date(2026, 12, 20, 11, 23, 0, 0, time.UTC)},
+		{time.Date(2026, 12, 20, 11, 23, 0, 0, time.UTC), time.Date(2026, 12, 20, 12, 23, 0, 0, time.UTC)},
+		// Slots missed by a long round are skipped, never caught up.
+		{time.Date(2026, 12, 20, 12, 40, 0, 0, time.UTC), time.Date(2026, 12, 20, 13, 23, 0, 0, time.UTC)},
 	}
 	for _, c := range cases {
-		if got := NextHourlySlot(c.now); !got.Equal(c.want) {
-			t.Fatalf("NextHourlySlot(%v) = %v, want %v", c.now, got, c.want)
+		if got := NextIntervalSlot(anchor, c.now); !got.Equal(c.want) {
+			t.Fatalf("NextIntervalSlot(%v, %v) = %v, want %v", anchor, c.now, got, c.want)
 		}
 	}
-	// Slots are aligned to UTC whole hours regardless of local zone offset.
+	// Slot instants are preserved regardless of the anchor's time zone.
 	ist := time.FixedZone("IST", 5*3600+1800)
-	now := time.Date(2026, 12, 20, 10, 20, 0, 0, ist) // 04:50 UTC
-	got := NextHourlySlot(now)
-	if want := time.Date(2026, 12, 20, 5, 0, 0, 0, time.UTC); !got.Equal(want) || got.Location() != time.UTC {
-		t.Fatalf("NextHourlySlot(IST) = %v, want %v UTC", got, want)
+	anchorIST := time.Date(2026, 12, 20, 15, 53, 0, 0, ist) // 10:23 UTC
+	got := NextIntervalSlot(anchorIST, time.Date(2026, 12, 20, 10, 30, 0, 0, time.UTC))
+	if want := time.Date(2026, 12, 20, 11, 23, 0, 0, time.UTC); !got.Equal(want) {
+		t.Fatalf("NextIntervalSlot(IST) = %v, want %v", got, want)
 	}
 }
 
-func TestRunForeverWaitsForHourlySlotAppliesJitterAndRunsAllFamilies(t *testing.T) {
+func TestRunForeverRunsStartupRoundThenIntervalSlotsWithJitter(t *testing.T) {
 	st, err := state.New(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -73,8 +76,11 @@ func TestRunForeverWaitsForHourlySlotAppliesJitterAndRunsAllFamilies(t *testing.
 			switch phase {
 			case 0:
 				phase = 1
-				if !fakeNow.Add(d).Equal(time.Date(2026, 12, 20, 11, 0, 0, 0, time.UTC)) {
-					t.Errorf("first wait = %v from %v", d, fakeNow)
+				if len(rounds) != 2 {
+					t.Errorf("startup round must run before first sleep; rounds = %v", rounds)
+				}
+				if d != time.Hour {
+					t.Errorf("first interval wait = %v, want 1h", d)
 				}
 				fakeNow = fakeNow.Add(d)
 				return nil
@@ -86,12 +92,12 @@ func TestRunForeverWaitsForHourlySlotAppliesJitterAndRunsAllFamilies(t *testing.
 				fakeNow = fakeNow.Add(d)
 				return nil
 			default:
-				// After both family rounds, the loop waits for the next whole hour.
-				if len(rounds) != 2 {
+				// After the scheduled round, wait for the next 1-hour slot.
+				if len(rounds) != 4 {
 					t.Errorf("rounds before next wait = %v", rounds)
 				}
-				if d <= 0 || d > time.Hour {
-					t.Errorf("next wait = %v", d)
+				if want := time.Hour - wantJitter; d != want {
+					t.Errorf("next interval wait = %v, want %v", d, want)
 				}
 				cancel()
 				return context.Canceled
@@ -109,7 +115,8 @@ func TestRunForeverWaitsForHourlySlotAppliesJitterAndRunsAllFamilies(t *testing.
 	if err := svc.RunForever(ctx); err != nil {
 		t.Fatalf("RunForever returned %v", err)
 	}
-	if len(rounds) != 2 || rounds[0] != network.Family4 || rounds[1] != network.Family6 {
+	if len(rounds) != 4 || rounds[0] != network.Family4 || rounds[1] != network.Family6 ||
+		rounds[2] != network.Family4 || rounds[3] != network.Family6 {
 		t.Fatalf("rounds = %v", rounds)
 	}
 	if len(slept) != 3 {
