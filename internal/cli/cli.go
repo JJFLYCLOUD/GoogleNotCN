@@ -99,7 +99,7 @@ func defaultStateDir() string {
 	return "/var/lib/GoogleNotCN"
 }
 
-func setupLogger(stateDir string, out io.Writer) (*slog.Logger, func(), error) {
+func setupLogger(out io.Writer) *slog.Logger {
 	opts := &slog.HandlerOptions{
 		Level: slog.LevelInfo,
 		ReplaceAttr: func(groups []string, a slog.Attr) slog.Attr {
@@ -111,15 +111,7 @@ func setupLogger(stateDir string, out io.Writer) (*slog.Logger, func(), error) {
 			return a
 		},
 	}
-	if err := os.MkdirAll(stateDir, 0o755); err != nil {
-		return slog.New(slog.NewTextHandler(out, opts)), func() {}, err
-	}
-	f, err := os.OpenFile(filepath.Join(stateDir, "google-not-cn.log"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
-	if err != nil {
-		return slog.New(slog.NewTextHandler(out, opts)), func() {}, err
-	}
-	logger := slog.New(slog.NewTextHandler(io.MultiWriter(out, f), opts))
-	return logger, func() { _ = f.Close() }, nil
+	return slog.New(slog.NewTextHandler(out, opts))
 }
 
 func addCommonFlags(fs *flag.FlagSet, ipVersion, iface, stateDir *string) {
@@ -247,11 +239,7 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "run: %v\n", err)
 		return 1
 	}
-	logger, closeLog, logErr := setupLogger(st.Dir, stdout)
-	defer closeLog()
-	if logErr != nil {
-		fmt.Fprintf(stderr, "warning: file logging unavailable: %v\n", logErr)
-	}
+	logger := setupLogger(stdout)
 	for _, f := range unavailable {
 		logger.Warn("requested IP family unavailable on interface; skipping", "family", string(f), "interface", iface)
 	}
@@ -320,11 +308,7 @@ func cmdSync(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "sync: %v\n", err)
 		return 1
 	}
-	logger, closeLog, logErr := setupLogger(st.Dir, stdout)
-	defer closeLog()
-	if logErr != nil {
-		fmt.Fprintf(stderr, "warning: file logging unavailable: %v\n", logErr)
-	}
+	logger := setupLogger(stdout)
 	doer, err := network.NewControlDoer(families, iface, 60*time.Second)
 	if err != nil {
 		fmt.Fprintf(stderr, "sync: %v\n", err)
@@ -404,17 +388,7 @@ func cmdFingerprint(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "fingerprint: %v\n", err)
 		return 2
 	}
-	stateDir = resolveStateDir(stateDir)
-	st, err := state.New(stateDir)
-	if err != nil {
-		fmt.Fprintf(stderr, "fingerprint: %v\n", err)
-		return 1
-	}
-	logger, closeLog, logErr := setupLogger(st.Dir, stdout)
-	defer closeLog()
-	if logErr != nil {
-		fmt.Fprintf(stderr, "warning: file logging unavailable: %v\n", logErr)
-	}
+	logger := setupLogger(stdout)
 	for _, f := range unavailable {
 		logger.Warn("requested IP family unavailable on interface; skipping", "family", string(f), "interface", iface)
 	}

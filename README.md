@@ -61,6 +61,26 @@ ldd bin/GoogleNotCN || true   # 正常应显示 not a dynamic executable
 
 ## 安装
 
+### 一键安装脚本
+
+仓库根目录提供 `install.sh`，自动下载本项目最新 GitHub Release 的对应架构二进制，
+安装到 `/usr/sbin/GoogleNotCN`，并自动识别 systemd / OpenRC 写入服务配置后启用启动：
+
+```bash
+sudo bash install.sh
+```
+
+也可以直接远程执行：
+
+```bash
+sudo bash <(curl -k https://raw.githubusercontent.com/GouGoGoal/GoogleNotCN/main/install.sh)
+```
+
+- systemd：写入 `/etc/systemd/system/GoogleNotCN.service`，执行 `systemctl enable GoogleNotCN --now`
+- OpenRC：写入 `/etc/init.d/GoogleNotCN`，执行 `rc-update add GoogleNotCN default` 和 `rc-service GoogleNotCN start`
+
+### 手动安装
+
 ```bash
 sudo install -Dm755 bin/GoogleNotCN /usr/local/bin/GoogleNotCN
 
@@ -243,74 +263,77 @@ ip -br addr show eth0
 
 ## systemd
 
-示例单元见 [deploy/google-not-cn.service](deploy/google-not-cn.service)：
+`install.sh` 会自动写入 `/etc/systemd/system/GoogleNotCN.service`：
 
 ```ini
 [Unit]
-Description=GoogleNotCN Google IP region correction
-After=network-online.target
-Wants=network-online.target
-
+After=rc-local.service
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/GoogleNotCN run --ip-version=both --interface=eth0 --state-dir=/var/lib/GoogleNotCN
+ExecStart=/usr/sbin/GoogleNotCN  run
 Restart=always
+LimitNOFILE=51200
+StartLimitBurst=0
 RestartSec=10
-KillSignal=SIGTERM
-TimeoutStopSec=60
-User=root
-
 [Install]
 WantedBy=multi-user.target
 ```
 
+并执行：
+
 ```bash
-sudo cp deploy/google-not-cn.service /etc/systemd/system/
-# 编辑 ExecStart：省略 --regions 为公网 IPv4 自动定位；删除 --interface 则跟随默认路由
 sudo systemctl daemon-reload
-sudo systemctl enable --now google-not-cn
-sudo journalctl -u google-not-cn -f
+sudo systemctl enable GoogleNotCN --now
+sudo journalctl -u GoogleNotCN -f
 ```
 
 ## OpenRC
 
-示例脚本见 [deploy/google-not-cn.openrc](deploy/google-not-cn.openrc)：
+`install.sh` 会自动写入 `/etc/init.d/GoogleNotCN`：
 
 ```sh
 #!/sbin/openrc-run
-name="google-not-cn"
-description="GoogleNotCN Google IP region correction"
-command="/usr/local/bin/GoogleNotCN"
-command_args="run --ip-version=both --interface=eth0 --state-dir=/var/lib/GoogleNotCN"
-command_background="yes"
-pidfile="/run/${RC_SVCNAME}.pid"
+
+name="GoogleNotCN"
+command="/usr/sbin/GoogleNotCN"
+command_args="run"
+
+command_user="root:root"
 supervisor="supervise-daemon"
-respawn_delay=10
-output_log="/var/log/google-not-cn.log"
-error_log="/var/log/google-not-cn.log"
+rc_ulimit="-n 65535"
+retry="SIGTERM/5/SIGKILL/5"
+respawn_delay="5"
+respawn_max="0"
 
 depend() {
-	need net
-	after firewall
+    after net dns
+    use net
+}
+
+start_pre() {
+    pkill -9 -f "${command}.*${command_args}" >/dev/null 2>&1 || true
+}
+
+stop_post() {
+    pkill -9 -f "${command}.*${command_args}" >/dev/null 2>&1 || true
 }
 ```
 
+并执行：
+
 ```bash
-sudo cp deploy/google-not-cn.openrc /etc/init.d/google-not-cn
-sudo chmod +x /etc/init.d/google-not-cn
-# 编辑 command_args：省略 --regions 为公网 IPv4 自动定位；删除 --interface 则跟随默认路由
-sudo rc-update add google-not-cn default
-sudo rc-service google-not-cn start
+sudo rc-update add GoogleNotCN default
+sudo rc-service GoogleNotCN start
 ```
 
 ## 状态目录
 
 默认 `~/.google-not-cn/`，建议常驻服务使用 `--state-dir=/var/lib/GoogleNotCN`。
 状态目录与数据目录分离，同步替换 `/opt/GoogleNotCN` 不影响状态。
+程序日志只输出到前台标准输出，不写入状态目录；使用 systemd 时由 journald 收集，如需保存请自行重定向。
 
 ```text
 ~/.google-not-cn/
-├── google-not-cn.log
 ├── install_id.json            # 出口 IP 查询失败时用于保持住址稳定
 ├── sync_state.json            # 上次同步检查时间、成功时间、上游提交
 ├── auto_targets.json          # 按公网 IPv4 缓存的自动判定目标（24 小时）
