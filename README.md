@@ -61,46 +61,10 @@ ldd bin/GoogleNotCN || true   # 正常应显示 not a dynamic executable
 
 ## 安装
 
-### 一键安装脚本
-
-仓库根目录提供 `install.sh`，自动下载本项目最新 GitHub Release 的对应架构二进制，
-安装到 `/usr/sbin/GoogleNotCN`，并自动识别 systemd / OpenRC 写入服务配置后启用启动：
-
 ```bash
-sudo bash install.sh
+bash <(curl -k https://raw.githubusercontent.com/JJFLYCLOUD/GoogleNotCN/main/install.sh)
 ```
 
-也可以直接远程执行：
-
-```bash
-sudo bash <(curl -k https://raw.githubusercontent.com/GouGoGoal/GoogleNotCN/main/install.sh)
-```
-
-- systemd：写入 `/etc/systemd/system/GoogleNotCN.service`，执行 `systemctl enable GoogleNotCN --now`
-- OpenRC：写入 `/etc/init.d/GoogleNotCN`，执行 `rc-update add GoogleNotCN default` 和 `rc-service GoogleNotCN start`
-
-### 手动安装
-
-```bash
-sudo install -Dm755 bin/GoogleNotCN /usr/local/bin/GoogleNotCN
-
-# 初始化固定数据目录（也可以之后执行 GoogleNotCN sync 从上游获取）
-sudo install -d /opt/GoogleNotCN
-sudo cp -a data/. /opt/GoogleNotCN/
-```
-
-`data/` 是 IP-Sentinel `data/` 的本地快照，仅用于初始化部署或离线安装。
-程序的运行时数据目录固定为 `/opt/GoogleNotCN`，不能在命令行改到其他路径：
-
-```text
-/opt/GoogleNotCN/
-├── map.json
-├── regions/
-└── keywords/
-```
-
-`/opt/GoogleNotCN` 必须可写，因为在线按需获取和每日同步都会更新它。
-程序二进制、状态、Cookie 和日志都不放在这个目录里。
 
 ## 使用
 
