@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+
+name="google-not-cn"
+description="GoogleNotCN Google IP region correction"
+
+command="/usr/local/bin/GoogleNotCN"
+# Omit --regions to locate the target from the public IPv4 address; IPv6 follows it.
+# Optional: add --devices=N (default 5, max 8). Adjust interface/state directory, or remove --interface to follow the OS default route.
+command_args="run --ip-version=both --interface=eth0 --state-dir=/var/lib/GoogleNotCN"
+
+# GoogleNotCN runs in the foreground. OpenRC's supervise-daemon keeps it
+# running and restarts it after failures.
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+supervisor="supervise-daemon"
+respawn_delay=10
+output_log="/var/log/google-not-cn.log"
+error_log="/var/log/google-not-cn.log"
+
+depend() {
+	need net
+	after firewall
+}

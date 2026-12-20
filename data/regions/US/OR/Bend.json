@@ -1,0 +1,55 @@
+{
+  "region_name": "United States - Bend",
+  "google_module": {
+    "base_lat": 44.0582,
+    "base_lon": -121.3153,
+    "lang_params": "hl=en&gl=US",
+    "valid_url_suffix": "com"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://en.wikipedia.org/wiki/Special:Random?r=32510",
+      "https://en.wikipedia.org/wiki/Special:Random?r=19962",
+      "https://en.wikipedia.org/wiki/Special:Random?r=98041",
+      "https://en.wikipedia.org/wiki/Special:Random?r=97194",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5692",
+      "https://www.bankofamerica.com/",
+      "https://www.chase.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=13023",
+      "https://en.wikipedia.org/wiki/Special:Random?r=44882",
+      "https://en.wikipedia.org/wiki/Special:Random?r=62704",
+      "https://www.usps.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=39591",
+      "https://en.wikipedia.org/wiki/Special:Random?r=61988",
+      "https://en.wikipedia.org/wiki/Special:Random?r=39055",
+      "https://en.wikipedia.org/wiki/Special:Random?r=6140",
+      "https://en.wikipedia.org/wiki/Special:Random?r=81908",
+      "https://en.wikipedia.org/wiki/Special:Random?r=17786",
+      "https://en.wikipedia.org/wiki/Special:Random?r=65989",
+      "https://en.wikipedia.org/wiki/Special:Random?r=27216",
+      "https://en.wikipedia.org/wiki/Special:Random?r=58520",
+      "https://en.wikipedia.org/wiki/Special:Random?r=31539",
+      "https://en.wikipedia.org/wiki/Special:Random?r=70091",
+      "https://en.wikipedia.org/wiki/Special:Random?r=44363",
+      "https://en.wikipedia.org/wiki/Special:Random?r=90817",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5367",
+      "https://www.walmart.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=7047",
+      "https://en.wikipedia.org/wiki/Special:Random?r=96786",
+      "https://en.wikipedia.org/wiki/Special:Random?r=82955",
+      "https://www.target.com/"
+    ],
+    "static_urls": [
+      "https://www.walmart.com/",
+      "https://www.usps.com/",
+      "https://www.cdc.gov/",
+      "https://www.target.com/",
+      "https://www.irs.gov/",
+      "https://www.chase.com/",
+      "https://www.usa.gov/",
+      "https://www.bankofamerica.com/",
+      "https://www.harvard.edu/",
+      "https://www.amazon.com/"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "region_name": "Saudi Arabia (Riyadh)",
+  "google_module": {
+    "base_lat": 24.7136,
+    "base_lon": 46.6753,
+    "lang_params": "hl=ar-SA&gl=SA",
+    "valid_url_suffix": "com.sa"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://ar.wikipedia.org/wiki/Special:Random?r=91000",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=67406",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=59567",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=30279",
+      "https://www.sama.gov.sa/",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=82688",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=73989",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=83164",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=9271",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=71442",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=60873",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=7654",
+      "https://www.my.gov.sa/",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=45796",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=79282",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=61182",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=41138",
+      "https://www.spa.gov.sa/",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=20383",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=57996",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=74662",
+      "https://www.saudigazette.com.sa/",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=50621",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=33239",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=8901",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=19103",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=78203",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=74114",
+      "https://www.arabnews.com/",
+      "https://ar.wikipedia.org/wiki/Special:Random?r=61608"
+    ],
+    "static_urls": [
+      "https://www.spa.gov.sa/",
+      "https://www.arabnews.com/",
+      "https://www.saudigazette.com.sa/",
+      "https://www.my.gov.sa/",
+      "https://www.sama.gov.sa/"
+    ]
+  }
+}

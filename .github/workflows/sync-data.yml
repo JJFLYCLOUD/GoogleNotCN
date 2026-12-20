@@ -1,0 +1,78 @@
+name: Sync IP-Sentinel data
+
+on:
+  schedule:
+    # Daily at 03:17 UTC. GitHub may delay scheduled runs slightly.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-ip-sentinel-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync data directory from IP-Sentinel
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Resolve one exact upstream commit so the downloaded archive cannot
+          # move while the job is running.
+          sha="$(git ls-remote https://github.com/hotyue/IP-Sentinel.git refs/heads/main | awk '{print $1}')"
+          if [ -z "$sha" ]; then
+            echo "failed to resolve upstream main commit" >&2
+            exit 1
+          fi
+          echo "upstream commit: $sha"
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          curl -fsSL --retry 3 --retry-delay 5 \
+            "https://codeload.github.com/hotyue/IP-Sentinel/tar.gz/${sha}" \
+            -o "$tmp/upstream.tar.gz"
+
+          mkdir -p "$tmp/extract"
+          tar -xzf "$tmp/upstream.tar.gz" -C "$tmp/extract" --strip-components=1
+
+          # Validate the upstream data tree before replacing the local mirror.
+          test -f "$tmp/extract/data/map.json"
+          test -d "$tmp/extract/data/regions"
+          test -d "$tmp/extract/data/keywords"
+          jq -e '.continents | length > 0' "$tmp/extract/data/map.json" >/dev/null
+          if find "$tmp/extract/data" -type l | grep -q .; then
+            echo "refusing to sync data containing symlinks" >&2
+            exit 1
+          fi
+          if [ -z "$(find "$tmp/extract/data/regions" -type f -print -quit)" ]; then
+            echo "upstream regions directory is empty" >&2
+            exit 1
+          fi
+          if [ -z "$(find "$tmp/extract/data/keywords" -type f -print -quit)" ]; then
+            echo "upstream keywords directory is empty" >&2
+            exit 1
+          fi
+
+          rm -rf data
+          mv "$tmp/extract/data" data
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+
+          if git diff --cached --quiet; then
+            echo "data already up to date at $sha"
+            exit 0
+          fi
+
+          git commit -m "chore(data): sync IP-Sentinel data @ ${sha:0:12} [skip ci]"
+          git push

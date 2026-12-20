@@ -1,0 +1,55 @@
+{
+  "region_name": "United States - Colorado (Boulder)",
+  "google_module": {
+    "base_lat": 40.015,
+    "base_lon": -105.2705,
+    "lang_params": "hl=en-US&gl=US",
+    "valid_url_suffix": "com"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://en.wikipedia.org/wiki/Special:Random?r=25818",
+      "https://en.wikipedia.org/wiki/Special:Random?r=12436",
+      "https://en.wikipedia.org/wiki/Special:Random?r=32255",
+      "https://www.chase.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=6183",
+      "https://en.wikipedia.org/wiki/Special:Random?r=30435",
+      "https://en.wikipedia.org/wiki/Special:Random?r=70960",
+      "https://en.wikipedia.org/wiki/Special:Random?r=70964",
+      "https://en.wikipedia.org/wiki/Special:Random?r=17788",
+      "https://en.wikipedia.org/wiki/Special:Random?r=37197",
+      "https://en.wikipedia.org/wiki/Special:Random?r=33236",
+      "https://www.homedepot.com/",
+      "https://www.walmart.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=2916",
+      "https://en.wikipedia.org/wiki/Special:Random?r=59773",
+      "https://www.indeed.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=46906",
+      "https://en.wikipedia.org/wiki/Special:Random?r=90690",
+      "https://en.wikipedia.org/wiki/Special:Random?r=71311",
+      "https://en.wikipedia.org/wiki/Special:Random?r=63004",
+      "https://en.wikipedia.org/wiki/Special:Random?r=71471",
+      "https://en.wikipedia.org/wiki/Special:Random?r=4430",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5132",
+      "https://en.wikipedia.org/wiki/Special:Random?r=94838",
+      "https://en.wikipedia.org/wiki/Special:Random?r=12231",
+      "https://www.target.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=39483",
+      "https://en.wikipedia.org/wiki/Special:Random?r=16820",
+      "https://en.wikipedia.org/wiki/Special:Random?r=1273",
+      "https://en.wikipedia.org/wiki/Special:Random?r=22995"
+    ],
+    "static_urls": [
+      "https://www.usa.gov/",
+      "https://www.indeed.com/",
+      "https://www.chase.com/",
+      "https://www.irs.gov/",
+      "https://www.amazon.com/",
+      "https://www.target.com/",
+      "https://www.zillow.com/",
+      "https://www.weather.gov/",
+      "https://www.walmart.com/",
+      "https://www.homedepot.com/"
+    ]
+  }
+}

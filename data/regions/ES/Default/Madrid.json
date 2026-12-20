@@ -1,0 +1,52 @@
+{
+  "region_name": "Spain - Madrid",
+  "google_module": {
+    "base_lat": 40.4168,
+    "base_lon": -3.7038,
+    "lang_params": "hl=es&gl=ES",
+    "valid_url_suffix": "es"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://es.wikipedia.org/wiki/Special:Random?r=79592",
+      "https://www.santander.es/",
+      "https://es.wikipedia.org/wiki/Special:Random?r=11952",
+      "https://es.wikipedia.org/wiki/Special:Random?r=3258",
+      "https://es.wikipedia.org/wiki/Special:Random?r=67214",
+      "https://es.wikipedia.org/wiki/Special:Random?r=38554",
+      "https://es.wikipedia.org/wiki/Special:Random?r=53937",
+      "https://es.wikipedia.org/wiki/Special:Random?r=50413",
+      "https://es.wikipedia.org/wiki/Special:Random?r=7984",
+      "https://es.wikipedia.org/wiki/Special:Random?r=41335",
+      "https://administracion.gob.es/",
+      "https://es.wikipedia.org/wiki/Special:Random?r=34929",
+      "https://es.wikipedia.org/wiki/Special:Random?r=77457",
+      "https://es.wikipedia.org/wiki/Special:Random?r=32288",
+      "https://es.wikipedia.org/wiki/Special:Random?r=67705",
+      "https://es.wikipedia.org/wiki/Special:Random?r=76097",
+      "https://es.wikipedia.org/wiki/Special:Random?r=6391",
+      "https://es.wikipedia.org/wiki/Special:Random?r=22991",
+      "https://es.wikipedia.org/wiki/Special:Random?r=66123",
+      "https://www.agenciatributaria.es/",
+      "https://www.elcorteingles.es/",
+      "https://es.wikipedia.org/wiki/Special:Random?r=87733",
+      "https://es.wikipedia.org/wiki/Special:Random?r=96067",
+      "https://es.wikipedia.org/wiki/Special:Random?r=89837",
+      "https://www.amazon.es/",
+      "https://es.wikipedia.org/wiki/Special:Random?r=75703",
+      "https://es.wikipedia.org/wiki/Special:Random?r=73727",
+      "https://es.wikipedia.org/wiki/Special:Random?r=16376",
+      "https://es.wikipedia.org/wiki/Special:Random?r=64364",
+      "https://es.wikipedia.org/wiki/Special:Random?r=84731"
+    ],
+    "static_urls": [
+      "https://www.renfe.com/",
+      "https://www.amazon.es/",
+      "https://administracion.gob.es/",
+      "https://www.zara.com/es/",
+      "https://www.agenciatributaria.es/",
+      "https://www.elcorteingles.es/",
+      "https://www.santander.es/"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "region_name": "Indonesia (Jakarta)",
+  "google_module": {
+    "base_lat": -6.2088,
+    "base_lon": 106.8456,
+    "lang_params": "hl=id-ID&gl=ID",
+    "valid_url_suffix": "co.id"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://id.wikipedia.org/wiki/Special:Random?r=89118",
+      "https://www.antaranews.com/",
+      "https://id.wikipedia.org/wiki/Special:Random?r=69920",
+      "https://id.wikipedia.org/wiki/Special:Random?r=30026",
+      "https://id.wikipedia.org/wiki/Special:Random?r=49654",
+      "https://www.bi.go.id/",
+      "https://id.wikipedia.org/wiki/Special:Random?r=62123",
+      "https://id.wikipedia.org/wiki/Special:Random?r=70278",
+      "https://id.wikipedia.org/wiki/Special:Random?r=45694",
+      "https://id.wikipedia.org/wiki/Special:Random?r=12693",
+      "https://id.wikipedia.org/wiki/Special:Random?r=26834",
+      "https://id.wikipedia.org/wiki/Special:Random?r=81177",
+      "https://id.wikipedia.org/wiki/Special:Random?r=76077",
+      "https://id.wikipedia.org/wiki/Special:Random?r=85735",
+      "https://www.setneg.go.id/",
+      "https://id.wikipedia.org/wiki/Special:Random?r=39054",
+      "https://id.wikipedia.org/wiki/Special:Random?r=28784",
+      "https://www.kompas.com/",
+      "https://id.wikipedia.org/wiki/Special:Random?r=71750",
+      "https://id.wikipedia.org/wiki/Special:Random?r=54053",
+      "https://id.wikipedia.org/wiki/Special:Random?r=65078",
+      "https://id.wikipedia.org/wiki/Special:Random?r=7602",
+      "https://id.wikipedia.org/wiki/Special:Random?r=20776",
+      "https://id.wikipedia.org/wiki/Special:Random?r=63833",
+      "https://www.kominfo.go.id/",
+      "https://id.wikipedia.org/wiki/Special:Random?r=81078",
+      "https://id.wikipedia.org/wiki/Special:Random?r=86501",
+      "https://id.wikipedia.org/wiki/Special:Random?r=69680",
+      "https://id.wikipedia.org/wiki/Special:Random?r=1208",
+      "https://id.wikipedia.org/wiki/Special:Random?r=51291"
+    ],
+    "static_urls": [
+      "https://www.setneg.go.id/",
+      "https://www.antaranews.com/",
+      "https://www.kominfo.go.id/",
+      "https://www.bi.go.id/",
+      "https://www.kompas.com/"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+GoogleNotCN
+============
+
+GoogleNotCN is an independent Go implementation inspired by:
+  - https://github.com/alexliyu7352/google_ip
+  - https://github.com/hotyue/IP-Sentinel
+
+The directory data/ contains a snapshot of:
+  https://github.com/hotyue/IP-Sentinel/tree/main/data
+from the IP-Sentinel project by hotyue, licensed under AGPL-3.0.
+
+At runtime GoogleNotCN keeps a local mirror in /opt/GoogleNotCN and may fetch
+data from the upstream IP-Sentinel repository and Google Trends RSS. The
+binary itself contains no embedded copy of the data. GoogleNotCN is not
+affiliated with or endorsed by Google, IP-Sentinel, or the google_ip project.

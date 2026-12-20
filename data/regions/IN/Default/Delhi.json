@@ -1,0 +1,50 @@
+{
+  "region_name": "India (Delhi)",
+  "google_module": {
+    "base_lat": 28.6139,
+    "base_lon": 77.209,
+    "lang_params": "hl=en-IN&gl=IN",
+    "valid_url_suffix": "co.in"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://timesofindia.indiatimes.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=60398",
+      "https://en.wikipedia.org/wiki/Special:Random?r=11960",
+      "https://www.pib.gov.in/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=14145",
+      "https://www.thehindu.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=17959",
+      "https://en.wikipedia.org/wiki/Special:Random?r=14010",
+      "https://en.wikipedia.org/wiki/Special:Random?r=37156",
+      "https://en.wikipedia.org/wiki/Special:Random?r=48074",
+      "https://en.wikipedia.org/wiki/Special:Random?r=48221",
+      "https://www.india.gov.in/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5946",
+      "https://www.rbi.org.in/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5063",
+      "https://en.wikipedia.org/wiki/Special:Random?r=45126",
+      "https://en.wikipedia.org/wiki/Special:Random?r=61282",
+      "https://en.wikipedia.org/wiki/Special:Random?r=75141",
+      "https://en.wikipedia.org/wiki/Special:Random?r=62981",
+      "https://en.wikipedia.org/wiki/Special:Random?r=40247",
+      "https://en.wikipedia.org/wiki/Special:Random?r=963",
+      "https://en.wikipedia.org/wiki/Special:Random?r=84315",
+      "https://en.wikipedia.org/wiki/Special:Random?r=55229",
+      "https://en.wikipedia.org/wiki/Special:Random?r=11639",
+      "https://en.wikipedia.org/wiki/Special:Random?r=57039",
+      "https://en.wikipedia.org/wiki/Special:Random?r=36324",
+      "https://en.wikipedia.org/wiki/Special:Random?r=93822",
+      "https://en.wikipedia.org/wiki/Special:Random?r=5834",
+      "https://en.wikipedia.org/wiki/Special:Random?r=50678",
+      "https://en.wikipedia.org/wiki/Special:Random?r=71364"
+    ],
+    "static_urls": [
+      "https://www.thehindu.com/",
+      "https://www.pib.gov.in/",
+      "https://timesofindia.indiatimes.com/",
+      "https://www.rbi.org.in/",
+      "https://www.india.gov.in/"
+    ]
+  }
+}

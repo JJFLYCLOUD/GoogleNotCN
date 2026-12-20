@@ -1,0 +1,55 @@
+{
+  "region_name": "Germany - Berlin",
+  "google_module": {
+    "base_lat": 52.52,
+    "base_lon": 13.405,
+    "lang_params": "hl=de-DE&gl=DE",
+    "valid_url_suffix": "de"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://de.wikipedia.org/wiki/Special:Random?r=42501",
+      "https://de.wikipedia.org/wiki/Special:Random?r=55789",
+      "https://de.wikipedia.org/wiki/Special:Random?r=33572",
+      "https://de.wikipedia.org/wiki/Special:Random?r=69316",
+      "https://de.wikipedia.org/wiki/Special:Random?r=14914",
+      "https://de.wikipedia.org/wiki/Special:Random?r=19587",
+      "https://www.sparkasse.de/",
+      "https://de.wikipedia.org/wiki/Special:Random?r=56533",
+      "https://de.wikipedia.org/wiki/Special:Random?r=53647",
+      "https://de.wikipedia.org/wiki/Special:Random?r=10396",
+      "https://de.wikipedia.org/wiki/Special:Random?r=70590",
+      "https://de.wikipedia.org/wiki/Special:Random?r=2644",
+      "https://www.arbeitsagentur.de/",
+      "https://de.wikipedia.org/wiki/Special:Random?r=30652",
+      "https://de.wikipedia.org/wiki/Special:Random?r=1399",
+      "https://www.immobilienscout24.de/",
+      "https://de.wikipedia.org/wiki/Special:Random?r=71278",
+      "https://www.amazon.de/",
+      "https://de.wikipedia.org/wiki/Special:Random?r=34442",
+      "https://de.wikipedia.org/wiki/Special:Random?r=13497",
+      "https://www.stepstone.de/",
+      "https://de.wikipedia.org/wiki/Special:Random?r=97174",
+      "https://de.wikipedia.org/wiki/Special:Random?r=57030",
+      "https://de.wikipedia.org/wiki/Special:Random?r=41832",
+      "https://de.wikipedia.org/wiki/Special:Random?r=68012",
+      "https://de.wikipedia.org/wiki/Special:Random?r=93554",
+      "https://de.wikipedia.org/wiki/Special:Random?r=99246",
+      "https://de.wikipedia.org/wiki/Special:Random?r=59808",
+      "https://de.wikipedia.org/wiki/Special:Random?r=83841",
+      "https://de.wikipedia.org/wiki/Special:Random?r=36359"
+    ],
+    "static_urls": [
+      "https://www.immobilienscout24.de/",
+      "https://www.stepstone.de/",
+      "https://www.rewe.de/",
+      "https://www.dwd.de/",
+      "https://www.arbeitsagentur.de/",
+      "https://www.amazon.de/",
+      "https://www.bundesregierung.de/",
+      "https://www.edeka.de/",
+      "https://www.obi.de/",
+      "https://www.sparkasse.de/"
+    ]
+  }
+}

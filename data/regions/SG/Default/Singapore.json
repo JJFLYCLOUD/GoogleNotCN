@@ -1,0 +1,53 @@
+{
+  "region_name": "Singapore - Singapore",
+  "google_module": {
+    "base_lat": 1.3521,
+    "base_lon": 103.8198,
+    "lang_params": "hl=en-SG&gl=SG",
+    "valid_url_suffix": "com.sg"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://www.dbs.com.sg/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=49697",
+      "https://en.wikipedia.org/wiki/Special:Random?r=69036",
+      "https://en.wikipedia.org/wiki/Special:Random?r=48407",
+      "https://en.wikipedia.org/wiki/Special:Random?r=86635",
+      "https://en.wikipedia.org/wiki/Special:Random?r=91023",
+      "https://en.wikipedia.org/wiki/Special:Random?r=87211",
+      "https://en.wikipedia.org/wiki/Special:Random?r=33524",
+      "https://en.wikipedia.org/wiki/Special:Random?r=14773",
+      "https://www.fairprice.com.sg/",
+      "https://www.nus.edu.sg/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=90833",
+      "https://en.wikipedia.org/wiki/Special:Random?r=33211",
+      "https://en.wikipedia.org/wiki/Special:Random?r=2925",
+      "https://en.wikipedia.org/wiki/Special:Random?r=26773",
+      "https://en.wikipedia.org/wiki/Special:Random?r=69231",
+      "https://en.wikipedia.org/wiki/Special:Random?r=34977",
+      "https://en.wikipedia.org/wiki/Special:Random?r=54070",
+      "https://en.wikipedia.org/wiki/Special:Random?r=48545",
+      "https://en.wikipedia.org/wiki/Special:Random?r=14950",
+      "https://en.wikipedia.org/wiki/Special:Random?r=99370",
+      "https://en.wikipedia.org/wiki/Special:Random?r=35278",
+      "https://en.wikipedia.org/wiki/Special:Random?r=9227",
+      "https://en.wikipedia.org/wiki/Special:Random?r=50148",
+      "https://www.iras.gov.sg/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=77788",
+      "https://en.wikipedia.org/wiki/Special:Random?r=80459",
+      "https://en.wikipedia.org/wiki/Special:Random?r=2603",
+      "https://www.cpf.gov.sg/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=33954"
+    ],
+    "static_urls": [
+      "https://www.iras.gov.sg/",
+      "https://www.singpass.gov.sg/",
+      "https://www.gov.sg/",
+      "https://www.cpf.gov.sg/",
+      "https://www.shopee.sg/",
+      "https://www.nus.edu.sg/",
+      "https://www.dbs.com.sg/",
+      "https://www.fairprice.com.sg/"
+    ]
+  }
+}

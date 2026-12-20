@@ -1,0 +1,50 @@
+{
+  "region_name": "Laos (Vientiane)",
+  "google_module": {
+    "base_lat": 17.9757,
+    "base_lon": 102.6331,
+    "lang_params": "hl=en-LA&gl=LA",
+    "valid_url_suffix": "la"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://en.wikipedia.org/wiki/Special:Random?r=88684",
+      "https://en.wikipedia.org/wiki/Special:Random?r=66156",
+      "https://en.wikipedia.org/wiki/Special:Random?r=87681",
+      "https://en.wikipedia.org/wiki/Special:Random?r=37072",
+      "https://en.wikipedia.org/wiki/Special:Random?r=56665",
+      "https://en.wikipedia.org/wiki/Special:Random?r=67274",
+      "https://en.wikipedia.org/wiki/Special:Random?r=11920",
+      "https://en.wikipedia.org/wiki/Special:Random?r=83001",
+      "https://en.wikipedia.org/wiki/Special:Random?r=70760",
+      "https://en.wikipedia.org/wiki/Special:Random?r=39868",
+      "https://en.wikipedia.org/wiki/Special:Random?r=21201",
+      "https://en.wikipedia.org/wiki/Special:Random?r=63332",
+      "https://en.wikipedia.org/wiki/Special:Random?r=62687",
+      "https://en.wikipedia.org/wiki/Special:Random?r=25080",
+      "https://en.wikipedia.org/wiki/Special:Random?r=90309",
+      "https://en.wikipedia.org/wiki/Special:Random?r=38436",
+      "https://www.mof.gov.la/",
+      "https://www.laotel.com/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=73530",
+      "https://en.wikipedia.org/wiki/Special:Random?r=32154",
+      "https://www.vientianetimes.org.la/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=3562",
+      "https://en.wikipedia.org/wiki/Special:Random?r=6976",
+      "https://kpl.gov.la/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=46197",
+      "https://en.wikipedia.org/wiki/Special:Random?r=28946",
+      "https://www.bol.gov.la/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=18563",
+      "https://en.wikipedia.org/wiki/Special:Random?r=41419",
+      "https://en.wikipedia.org/wiki/Special:Random?r=96149"
+    ],
+    "static_urls": [
+      "https://www.laotel.com/",
+      "https://www.mof.gov.la/",
+      "https://kpl.gov.la/",
+      "https://www.bol.gov.la/",
+      "https://www.vientianetimes.org.la/"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "region_name": "United Kingdom - London",
+  "google_module": {
+    "base_lat": 51.5074,
+    "base_lon": -0.1278,
+    "lang_params": "hl=en&gl=GB",
+    "valid_url_suffix": "co.uk"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Pdjk0UTRpc0dXWlRGQnh2dVpfT3N2cWZaNWY3U21aeTJVRG8yZDNaNTNMdkFtMFhhNWh1TWRrY3h5aGtJd3BUVjdLTWE2c2o4LXlUbkZfTWMzRTQ?oc=5",
+      "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQWxPWXhzOHBNMGJlR3ZTZGg4LU1qYWg1d2NTbjdRWEZ0OUVZc2VSQlpRbDRIb2lmM1FxdFMya0pGYVZvX1UzWkNFTWE1ai1XUnZDTURrVmQ4V19hcjlocHRhby1hTDdyYUZ0ay00UWZuVDRVY2hOTUh4czcxbFhXdkUzU1otSGRScHh0dGFjVG9mTklELXR0X0ZsTnc4aXlt?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbGNQN05fZlpWSFF1SnNjX0wteWFtOWg4bXV6eHRwRkdKSEg5Vkl3UTYyMWlIdmdJYmE1T0FQYTFzcVlBdjB1NzJTWGpjNHJZWFlQN3ZfekF1LTdrcTNiSGJPNmhUOHpxb2I3ZTZTV2NoSUJtYkJ1dGE2ODBEUjFjZzNXUUZsQmNNMERrY9IBkgFBVV95cUxObDhKS2xZaW1kZmVoTWllOWF6bHNWa0NtYnVERFlkcFVQdS1EQUh4eFpQbG8tVTBINWJOMGtmMGdfTVdtc1lPeVlhR2xUN0pfU0ctTVRzWjZkRXFDT1QyWk53VTNEOWVsUWduLXZMMVRkYzdBbkdfTzlnWFktaVZDTzZoN1Q0TG1qb1FhMk5LR0VEUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOUVHQUZNdGxkeHFhQ1dLR0VJNUFmQUdTSExVZkxJOWwxdDdUSXBRTWVSWjdYRi1lVG1XaXV2cU5LdjlyeV82UTI5SXFkSG92YndsSDFqS2x2VFA1SHQxMDZ5WGppcmJFOUYxTXRWVkU2Q19UbHhZN1pQZ2Yzb3dvTkNPRQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5KaVNKTHdHbGE0UUVlNnVDZjhqWklBM3pia21kd3poSDg1SFhIYWFnclRjazRoMXNjTUV6ZHU1NWgxSXNTU3JyRDcxYk41Z1U3TjBoSkFMVmE2bEk?oc=5",
+      "https://news.google.com/rss/articles/CBMiowFBVV95cUxQLWx5bzRRcDVtdVV4UEhFbjlTNGdxcjZrNWhsZkYtbTdEU2UtS3JZZ19aTTJveWZ1ZURMeElCcGtwTUZlVnlhMHY4SHBVa0s3R1M0cENETGMtZEhNT0JDMS1mRlBlWmZVd291S0tTdkVQbVRWQUt6U05tMFlBcFpXZUI3VldUUFhILWhNc2VobXNMczdxNE5ZWExBb1dzZUYzbXM0?oc=5",
+      "https://www.ebay.co.uk/",
+      "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdGRtdU5OSi1fMDBzdG9wTm5KY0FfWHFuNncwbWFsYl9CanlZT0hCcDg5MTdjM1dOcWlXYndpR2lyVkJkUUdadHVsdElpSENySlVQSElYdDFGWnFrdWVDNVBsM3UtRmhFeTdoWlZtTUh2OXh3RmxKYlJQMVZzY0ZRTGFud1V0QXBoaDA2Z0VqNUJDZldCOTNWV3hTWTB3VkU?oc=5",
+      "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1xT1R5VzJqTnBhR3BrTWlTSEh5c19Cb2JuanhWNDFIbVhNM09meWY1cF8waXFjLVFMdTB6TVh0MWl3Z3pWbExvTkNWV1ZYOElNTlNXN3hQYk0?oc=5",
+      "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMDFhcG5BSU1fUjd4WGZkX1VLLU5uNlJuTjB4Yi1CRzY5cy1LM05VemNPcmtRYVg5Wmp4RDBBRFRlckVZYkVWWUdQVGVPTDdxal95REtZTnJfNkMtUXMxTlpDQUZOLUF6NE1NTG16dkRidWhNeHNaM1dLbzJJc1lJa29VSlhIZWxGZWstdmdLdGh3emMtVzJuc1pQem5PSERmWHhycEZfZktMQ2YyLVdkWA?oc=5",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lQzBDWUJXNzRNREpoZTVLV0VyY0Zvd1FXRHNHMW9CUDFqRDZ4aC1wY0NTTDA2R3poVHJUZElOX0FDV25fQWJiemVjd0gtWmdUS0UtWFEyU1E2T0k?oc=5",
+      "https://news.google.com/rss/articles/CBMid0FVX3lxTFBSbEsyOGIySU9ybEEwZ244WmZTTkVVNTFBYXQ5NXc0WS02cTVXeTlaNjAzQkVKampXSTJwT1UtSkwzaGZyU2RyREJPT2dOZHdKaXpkVjFUVkxiRG1zamJDS2g0VGFJTUF3a1psWkVkTU8tMy1zd2F3?oc=5",
+      "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPYkczNnJ5dTZ0VEZRVjRVZ2xLLUZXbzRTT3pYMHNxTlpOMGdjZXVNQWFFSGJvT2FBNlg2WTZBeEhpQ3NNUzFDSm1oVVVObFhjVFlMMV9wUEplSTFkTjNlX21ZS25TaFJHTWk0SVphd2Rtc1plMTBJQmlLNnhxTnZraVJvazlzMUoxWHE4UnpkU2M0ZEhzeDJDY2RBUzJHaXRLVDltMzAxQldZeEt0MXBWaG50Y0FPaU5YaUxmR0NUTDVWLW9zMEVXalZMZlhyNW1lSXlIWTZQM2g2R1E?oc=5",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mVWNaamdnYm0zMHpfQ1M1N1Rlek1YVmM3VGFhLURpRk40bk5LT3dYZ05vQWI0bkZOU1FkU3hRWU1ibk1iUFBjZ2lRX3dVZldzRnRDTUVLVzZrN1E?oc=5",
+      "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYVU1d1c3REZIN3QtUUtLWlZsVGZ0SDdqRDg4VHREODFBU3NieTZzQm9CeDl6VE1wc3llb2NZQlpJZTNaanVyRk9RR0sxN2xmSUJqMUU4TlhoV1J4azdIUWd5ekhEcGhMMTM4SkJjcXNSMTRyMHB5ZGEtSlRfamZaZHY0Sm9Mdnd6QTlLa2xWbl9wX0VUOE0zNk9WdUpfTVZXSDhTeVZ5ZlA4VWNXajVPN0gtSjNMUnVMUXdFbG5ab3V1OGNl?oc=5",
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUlVoU1dkSzVNWW9YdDRnbWZrd1YxbENWdDlZRHUxZnJrbGtkV2FQbFJCUjlENUFiVUdtVXdldWlxMll3blBjVkkwNnVJeHFMMEhYSE5ud1RLX2NNMDlSbjZoSGVSeGIzWEJ2OHEwTDNKVC1UR01NQl8yMDBuRlUwekdwb1dqeldLenY2U3ZvUzZnRFhfRVNsUlBNc0JiaVo0OWJWRi1uZnZpZ0NjLVdqUllGOHlxbTNKM0pSVQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JU1pTOGM3MWdic2xLS2JXbzNHX0VUaVJwSGFzdHh2LUdkQ0xlZjFVRkZpQlpQeUJDV0luV190Um41a2NwZFNGckRjZU9xYXpISTcxRXFqMzVyVlE?oc=5",
+      "https://www.nationalrail.co.uk/",
+      "https://news.google.com/rss/articles/CBMijgFBVV95cUxNV0FrdkdxbTduOXBZV255WnJlNmlZRGR4a0pQcDU0Y0ZRVnlZYW8ydy1SMnduaU95X3FCS2M1bGNlYVl5MGpkeS1uT1padG5BUVNOUDV0U3RfaFl1TTBza3hGV0ZqcGhVT2JNNWJQRFQ3dFJGVjlZNl9FRWdfZldsZTQwbk1Sa1haU1RNZkR3?oc=5",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9SRE5IWDQ5RXZXbUh0c2Zvek5EaTRPYUtEaHZCaTEyMnZsWkF6b3JtOThPdmM3SExHUXp4Sjl3QnE2NFBOelFCU0FyTUpKb05ULS01MWhIdFRmV2M?oc=5",
+      "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbU9tcU94NUdxYWdZR0FYZDJhNE9oaXR1QjVGcU5wd3dTdHFDSlF3RjNWYnk0TDRiaTZzNklTWDhfZU5TXzJ6cUFPM3NMQW55ZG83V0xQMGlQVlpTdXZwUFFYZTFyVHd0WkdGUDRoYXhVVTJMX25RQVFWU0ZYM0xyVGdEd1pPRjZxNllZbDdPekFudw?oc=5",
+      "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3LW1QRTNTbG5qTWN2eElRaFdsS2N0dHdIODM5SXNLV2VWMlNWMXRvZGlUOU95RWlwUmdCTXVVTTJLSkt3a012RzViR2pTRWFoYk9CMUEtMW5pa3V5LWlGTFJVSDBqUHdx?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTHBucU1RbW0waGliazhGVzJvUlRjZjdoOHBVYWhqSHBTRERFNm90V183aVdMSjJWMXRCQndHVWJwRTExTTBWUGVzcEZ4R1pHSldhSjhBRV9NNHNBZGQtdldsa01xZHhrTE43bVlPQlZpY1JGZklpLVp6QkxKQkZOaWxSVGVCN1phaFY0Vw?oc=5",
+      "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMzhjdXdGdEh2R0MweW9TVUhhS2MxR1VlQ3M3RzJ2VUtTSnB5azhkTGJDR3pPUGFnYUNZNGhSejdId05Mc25DMEg3VEdseXpvaHlDTWNZVWRPMEsyb0xUaGJnNTJpcExVYlVqTElYN29qWkZPbERHNmFSQ2hQMXhyZWRR?oc=5",
+      "https://news.google.com/rss/articles/CBMifkFVX3lxTE4wbVBNdGFRVnU1aG5fN0J4b0RhdEVmT3NNZFNMX3VTZmpoY3JzaWpTcEdwTllWMGc2RnZjV2NZUzJ6bkY5LUVpV192NjJ5VTNEM1JjcU05ZERybFZWa3FoQTNqcXFlR1F1eDZQX084bkdJZWhuUE1tM1RZSEJTUdIBgwFBVV95cUxONlpDc2hpSk5GQnpsbHc0bnI5RnJ5bXlEcmxqRnBLUG1tOURGclAzSElGeHY4WmRYV0dlTGVneDRFRjBCMXNaM3VHeC1jTlBud0JfOExDbTllN21aV3Q5S1Y3bnFETzE5T0FBMXg2eFpvMGhqZlBpSHdiQk16VlBtYjY3UQ?oc=5",
+      "https://www.ox.ac.uk/",
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNS2MxNi1DRDhZMXExVms5YWYwQXAxRGJlRVNmeFRkTlZ0TmpkX0E5M2RaUlg0Ujk5d1NWRlZwZEh2VXZEY0FuSllmUHlObFBNOUx0N1RVZTR3ZVRLRnlRTFhRMFpCeGtTNTQ1NDBhZXFDUExTY01oeDExQkZ1LWktemdsd1hHYTB4a2tZLWJNZ3lITmQ5TWRPNnUwU2RqYnZsRElwODJ5N255Zw?oc=5",
+      "https://www.barclays.co.uk/",
+      "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcWdweUJpaEtaX05MTkxJaV9ERXFfS2djUEZIRFBnLUgyUE41UE9zLVZsTkotY200NGJyOVVMMGNLZ191TW9Dem9kdE1WeEJxdDVvdUh2MjRaakFhNFV2dXRLWTFjV3JGQmltaXY5eDNvSHp6OWJDUXpCMnROZHM5LVVBVkJpRmNvRkRvSF9hZTF6OTRaRjB4R21kcDQzdXFWRnhmY1BWdXY?oc=5",
+      "https://www.amazon.co.uk/"
+    ],
+    "static_urls": [
+      "https://www.ebay.co.uk/",
+      "https://www.gov.uk/",
+      "https://www.ox.ac.uk/",
+      "https://www.postoffice.co.uk/",
+      "https://www.nhs.uk/",
+      "https://www.amazon.co.uk/",
+      "https://www.barclays.co.uk/",
+      "https://www.nationalrail.co.uk/"
+    ]
+  }
+}

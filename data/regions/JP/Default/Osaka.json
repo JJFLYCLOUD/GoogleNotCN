@@ -1,0 +1,50 @@
+{
+  "region_name": "Japan (Osaka)",
+  "google_module": {
+    "base_lat": 34.6937,
+    "base_lon": 135.5023,
+    "lang_params": "hl=ja&gl=JP",
+    "valid_url_suffix": "co.jp"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE53MGxYbWxDMTdkbVdBV01tNV9wY3ZGckpNNkFabHZzUXczS0lDS0ZQZ3V2NXJZZklfeWxOS2tjZE5TQ1c5cUVTMmZHODllRUplRkJQWDdXZkNnbXBENnpLbXlCd1ItM1BqT09ETE9aSG53bXVNNzhMYjQ5LUpiQTA?oc=5",
+      "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ZYkpyZDhFdEZOVWtuQnhLRkZfNThSMHZkRzlSUDgxUHp4bGxBcmZXUnFDMlpoZk9MaThKZDIwdWpvajRRZHkyckl3VERNUkRuSHg3Q294N0FrcExVV2Vtb3UyTEZIN0I4Q0xodEdJbXo2T1hwaGJqdXpTaERFUdIBgwFBVV95cUxPMkdncEhfdkdkdmdjempJWFpGNkx2ZGE2cFB2cGJuTmRjd2FZLWo4NWVRM21NN2ZuZ29NRW1nVGdWX24zMnFkRUZCOXdQSDBYVGhlYXQ5cUJQTWdPZUp4Y1BBSEVJSHJ5VUlZbk44UEVSblI3UkgtVDBmdm1SWkw5dlhDTQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQSmZhUkxKNlA5Rm1JU3dncC0tV1ZRRmRGVnNwem1MNWZrQkc4M1NEQnBIWW9vZWtqR1c4TTlrZ2dYRnpCeV9CRGVCdHZmUG1U?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE14WWVKM1hIZUlCejhPajBhYnJ2bkVLUXJzUS15bFI4QVFyTFhMVmRuak1ZRGVBR3g4STR5bzVCbWJPaTFhLUtjaW1lSkJWaUhnM1h5NFVvSThoSHhLMzZnUXlhdGN2ZnY1UW56MjZveEdfbUF4Tm05VTlYVmJjVHc?oc=5",
+      "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBTcDdnbmZTM0x2QzBERXFSQm92UmFrWjRYSkJrQnkxdUpOdUtNTXpsSWJHYlh6NkI5NnZvYnF2Q09uNTIzaUo5cXEwdENLTllhdkQ0U0FMMGE2S1RIVkRMaGhrbw?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fYmwyVlBGU2Vib1ZxVXpjclo0bHptOTR2S2E1UGEzbGkySS1Uc09fS3lRaVFVbDZvSm13bl85SFBnUTduZ3ViREdUNjNNNThmcmswZVphQWVyUVZOS1lTTXAwRk1CRXV2OFQtbUhXV0VrdGIzTXhDcG0wT3ZlczA?oc=5",
+      "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Fd0E2Zl91MWRYNTZNdTdkNUc0NTdBQkRHcUxGbEIzblZRc0RtekZWbmdZN1J5THc1aDdZMHFXVHU5eGxCMXF6MUl1SElqSVlQQjBfZ05uUUxMWlpUM2ZJ?oc=5",
+      "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1VTDNpUDNPRUt0cjJDMzFldElSd2xWdGF4YkJyR1NJdGxMMDlRdWNBUS1SV2FpVkFwYk1FcHdTZWd1aGt2R3N1THJPNDU3WmVy?oc=5",
+      "https://news.google.com/rss/articles/CBMibEFVX3lxTE1yR2FSOUJFaktDRjllLWFxcDQyWXNvSmlyNFplVy1yMC00VG5QRDBrOHFKbUtER1ljSC1BX09jX0J3R2FLdmRYeVh1bzBET2dKaXpPU1Q5UUZ3T1BCVW5PUXhnbndEOXhsQjB2VQ?oc=5",
+      "https://www.jnto.go.jp/",
+      "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5qb2RyYktLZjBYT0Q0dlUxYVM3aWR4VTJnTnhaUktCT21naF94djNkM1ljT1EyWWhBa3hrMDlBMUs5Vm9wcUhMLXNMQjE1aF9YdUt3X3hGOFJiNVBNemJaLUFtekppMjJv?oc=5",
+      "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBybmFlR1U1NEdVNllYQVByNmFwdEgxM2hHN1lLbldJQnI3WDRSTUo4SnVvVF9SbE1PTWxQdlRmYjNOQnY4QThjOXNtVll6VDZV?oc=5",
+      "https://www.rakuten.co.jp/",
+      "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94OVdOYXBfLWdiYXgwWHQtNEUxZDJycE1fanlBeE4tNlIzQnZYVlRQalhHcUVhRzFoV1pkUVRuSlNwWTQ0Vzc3dDZzRUljZkoxNGZCcENiYjR5SDZTek5xNVE1TDJ4bUgy?oc=5",
+      "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWEtpRk1wbWJSUDI5blpqX2RhMklKSmNoaDVDanJNRHJhQ2JvRWY2ZjJvZnBrTUNWYWZIamp4TWotTTZVXzBHX1JWUFRDdmw3MUZkdkUxZ0p0TVpyNzBiMWtPV0Q2SE5JQVc4WXZpR0h6TEFxX3lwQTNlbDZXTnhzMDRrWWR0cDFnX0RMNGxMS2pDMjUxeEE3OUdYMVc?oc=5",
+      "https://news.google.com/rss/articles/CBMibEFVX3lxTFBsNlVPQlRDMzNTNzRUS1VQeDhFa2J3bnp6aGZIM1c2Q0N2X1pDbU9DMXY0dUZlcHVNVkY0Sk9jRm5VLUdjSUpEb2RXZ3JUM0sxSTdKYXcxdU5GQmJFek02WUxpNzUtQkpSUV9lXw?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE1YZ0N4bWJSTlZGbVZJb0JBbF8tdHk0NzZmdGRPSGZhdWtHaWpfNHhZVDZxTWhwamp1RnN5Q3I5OTJfcXNZdXFDOFZUVXRpYXVXRzdGYmwxSjJQWFhaZnMxMjFHWWh0VVhPVW80T3oyeVZpajd5dVFwamhvbGUwMnc?oc=5",
+      "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FU3dUWUEyS1IyTUphak56ZDFydUNWZmctMjlBZHJaTXJtWFVQdkdqLXM5WHRBWnhZYlhmc0VWUEdmNDg2TWRCVmZ3WVZGZUdCU3FOOEtLQXJhZHpuaGtZckpqbURmdWRCRkE?oc=5",
+      "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5GeWU4aWhrWGhMVUNvUTRMV3h2SlJUeV9NRUFfSk1uU2o1Mm5TZnNwTWFnTjdzSmo4aVBYNTNvRi1aWUxDeFRIN0wzV0RIZUh0bExqS2VvWVBYeWxhVTJz?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GcTAyLXE1TGJKZXEydkxXOEtUSU1xMVhVQ19pWlhBUEJTNG9KQmI0STB6UlUtajZFT1hfM1ZSQTk2djI4VlVIRGNRTS14cGZWU1BRaFo1U0owZVFZalRWa29fS1VVbjMteTVuUjV5Vmx0YXg0Y3RsMHlJYjBhUlk?oc=5",
+      "https://www.japan.go.jp/",
+      "https://news.google.com/rss/articles/CBMiUEFVX3lxTE50T2FhUVJ6cV9qRUhwS2NVWTFqZWRKX1pjMUM1X3FNRFEwZUtqZFlWVW03VEdKWUxJc19PZVRkdUVYRW9LeFYzT1hxVlNmdGxu?oc=5",
+      "https://www.nhk.or.jp/",
+      "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZ0hZYzNMcWt2RmVvczdfdXZUQUhqb2ZEQjlvTWp0UlI0enpibE1DcTdXdUhrRFVtdEM4Q1YtajVvVXZFc1VPdjJQRzg4UHV1TXM0ajFOdE5FUTJhcjZmVnk0WngyMExrejZjbmd2V2ptOXZNVFNQYkZ2cjM3UTR2SlNB0gF4QVVfeXFMTWF1NzRSUlhGS0l6XzdXTlFMUHQ1TkVrZFJCRzU0c3JPRnlJMFVfRlFaM05RaEpOM19mVDZtM2kzdXZaRHlLNHowaGJxb3FQaXRaeTVLUXgxR0dSQXJZbGdqbGs3dXRObjA2QTFtUW1zanotMnVwMTFs?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mSHE1ZDN1TUw0RDVITUxNeUUtV2JoOEFoMnhtYk9ObkcxUWlaS2J5aFBoeHloVEhjYkNOSXlpODg0VWFJUGwtX1dscVNvNTlZOVBHMEQyakM4N2Y4X0hPZHlzMTN3cldqdkstNXFZM1M5UmxmXzVuTXd4Y1N5VXc?oc=5",
+      "https://news.google.com/rss/articles/CBMibEFVX3lxTE9UU0VvRmVHNnp2M2pBOTNLVklXOTk2bEZaMXFqdzZlLVYwQVVBN2FFOFJ5Z3lwVnRXMS1HZ1pBT0wtXzN3c250bEJFbWVqZkx4Mk9MS1RtOVJpN2t5OXJNQkxWbkJsUnVTSlRoUg?oc=5",
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3aHdSTU95S0Y2OUNnejd4aW5VS1dTQVE1SWp2enUxMnQ0MGFJVkxfNEhlT0RDTlZRMi1aVVctUVE2MnM5T29mMDJvT3ZnQmJzbXBMSnp4RWh2cnc4RnRjQU5EUjE3R21qRUstUHE2MmVKeGVFVWtvRTBCM1Z2M1k?oc=5",
+      "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBNSVJJNl9ZSFRLdVRBQWdlaVRXM19vZExubnRpQTZHUDk5NVo4d1VaU1ZTSlRvVTVPSDRIdFdxSzFiT04xbFRZblgwNk5BZzVreEM4c2NseGxSN3RoUHR2Q9IBZkFVX3lxTE41a2p0Z2FMZExyYm52R0FSdy1Rdmc3TkFJWmZycUV3VXVNLU5VdlNVVXJrRmJlM29nbWVUanBuN3dSOE5HeGhSRThSWHdkNjk0c2RFNTRHQ0lHQmU1MWotTWlzM0VBQQ?oc=5",
+      "https://www.yahoo.co.jp/",
+      "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBTQ0QzTFJPenpKa191SVI5Q3FpSmROcVUwQ0Q4T3VENFpZMFAwZzNRNXUwWjJLSEc5by1LS3ZuX3VKMDlhWmU0M1R5Sm84U0VU?oc=5"
+    ],
+    "static_urls": [
+      "https://www.japan.go.jp/",
+      "https://www.rakuten.co.jp/",
+      "https://www.jnto.go.jp/",
+      "https://www.nhk.or.jp/",
+      "https://www.yahoo.co.jp/"
+    ]
+  }
+}

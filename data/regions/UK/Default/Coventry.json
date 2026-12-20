@@ -1,0 +1,53 @@
+{
+  "region_name": "United Kingdom - Coventry",
+  "google_module": {
+    "base_lat": 52.4068,
+    "base_lon": -1.5197,
+    "lang_params": "hl=en&gl=GB",
+    "valid_url_suffix": "co.uk"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://en.wikipedia.org/wiki/Special:Random?r=72369",
+      "https://en.wikipedia.org/wiki/Special:Random?r=22211",
+      "https://en.wikipedia.org/wiki/Special:Random?r=34766",
+      "https://en.wikipedia.org/wiki/Special:Random?r=32914",
+      "https://en.wikipedia.org/wiki/Special:Random?r=827",
+      "https://en.wikipedia.org/wiki/Special:Random?r=91004",
+      "https://www.nationalrail.co.uk/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=63531",
+      "https://en.wikipedia.org/wiki/Special:Random?r=22833",
+      "https://en.wikipedia.org/wiki/Special:Random?r=7618",
+      "https://en.wikipedia.org/wiki/Special:Random?r=75626",
+      "https://en.wikipedia.org/wiki/Special:Random?r=7101",
+      "https://en.wikipedia.org/wiki/Special:Random?r=42484",
+      "https://www.ox.ac.uk/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=82130",
+      "https://en.wikipedia.org/wiki/Special:Random?r=2036",
+      "https://en.wikipedia.org/wiki/Special:Random?r=35152",
+      "https://en.wikipedia.org/wiki/Special:Random?r=46123",
+      "https://www.amazon.co.uk/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=39516",
+      "https://en.wikipedia.org/wiki/Special:Random?r=52209",
+      "https://en.wikipedia.org/wiki/Special:Random?r=80390",
+      "https://en.wikipedia.org/wiki/Special:Random?r=81027",
+      "https://en.wikipedia.org/wiki/Special:Random?r=89563",
+      "https://en.wikipedia.org/wiki/Special:Random?r=38732",
+      "https://www.ebay.co.uk/",
+      "https://en.wikipedia.org/wiki/Special:Random?r=84197",
+      "https://en.wikipedia.org/wiki/Special:Random?r=72748",
+      "https://en.wikipedia.org/wiki/Special:Random?r=12864",
+      "https://www.barclays.co.uk/"
+    ],
+    "static_urls": [
+      "https://www.gov.uk/",
+      "https://www.barclays.co.uk/",
+      "https://www.nhs.uk/",
+      "https://www.postoffice.co.uk/",
+      "https://www.nationalrail.co.uk/",
+      "https://www.ebay.co.uk/",
+      "https://www.ox.ac.uk/",
+      "https://www.amazon.co.uk/"
+    ]
+  }
+}
