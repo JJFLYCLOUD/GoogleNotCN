@@ -23,8 +23,8 @@ import (
 const (
 	// DefaultRoot is the fixed runtime data directory.
 	DefaultRoot = "/opt/GoogleNotCN"
-	// DefaultRawBase points at the data directory of the upstream repository.
-	DefaultRawBase = "https://raw.githubusercontent.com/hotyue/IP-Sentinel/main/data"
+	// DefaultRawBase points at the data directory of this project's mirror.
+	DefaultRawBase = "https://raw.githubusercontent.com/JJFLYCLOUD/GoogleNotCN/main/data"
 
 	maxResourceBytes = 8 << 20
 )

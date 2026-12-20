@@ -38,6 +38,17 @@ func quietLogger() *slog.Logger {
 	return slog.New(slog.NewTextHandler(io.Discard, nil))
 }
 
+func TestDefaultDataSourcesUseProjectMirror(t *testing.T) {
+	const wantRepo = "JJFLYCLOUD/GoogleNotCN"
+	if DefaultRepo != wantRepo {
+		t.Fatalf("DefaultRepo = %q, want %q", DefaultRepo, wantRepo)
+	}
+	const wantRaw = "https://raw.githubusercontent.com/JJFLYCLOUD/GoogleNotCN/main/data"
+	if DefaultRawBase != wantRaw {
+		t.Fatalf("DefaultRawBase = %q, want %q", DefaultRawBase, wantRaw)
+	}
+}
+
 func TestParseRef(t *testing.T) {
 	good := map[string][]string{
 		"JP/Osaka":        {"JP", "Osaka"},

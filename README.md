@@ -48,6 +48,10 @@ make build-linux-amd64
 make build-linux-arm64
 ```
 
+也可以在 GitHub Actions 页面手动触发 `Build GoogleNotCN` 工作流，输入版本号后
+自动编译 `linux-amd64` 和 `linux-arm64` 两个静态二进制；产物上传到本次运行的
+Artifacts，并自动创建同名标签的 GitHub Release，将两个二进制作为 Release 附件发布。
+
 检查产物是否为静态二进制：
 
 ```bash
@@ -218,7 +222,7 @@ ip -br addr show eth0
 按 `--regions` 解析时：
 
 1. 优先读取 `/opt/GoogleNotCN` 中的本地数据；
-2. 本地缺少目标区域、本地文件无法解析，或 `map.json` 中不存在该区域时，从上游在线获取 `map.json`、对应城市 JSON 和对应国家词库文件；
+2. 本地缺少目标区域、本地文件无法解析，或 `map.json` 中不存在该区域时，从本项目 `JJFLYCLOUD/GoogleNotCN` 的 `data/` 目录在线获取 `map.json`、对应城市 JSON 和对应国家词库文件；
 3. 获取成功且目录可写时写回 `/opt/GoogleNotCN`；目录不可写时本次使用内存中的数据并告警；
 4. 本地已有可用副本时不会因上游暂时不可达而失败；每日完整同步失败时保留旧数据并告警。
 
@@ -226,7 +230,7 @@ ip -br addr show eth0
 
 完整同步：
 
-- 检查 `hotyue/IP-Sentinel` 的 `main` 最新提交；
+- 检查本项目 `JJFLYCLOUD/GoogleNotCN` 的 `main` 最新提交（该仓库的 `data/` 由 GitHub Actions 每日从 `hotyue/IP-Sentinel` 同步）；
 - 提交未变时跳过下载；
 - 提交变化时下载该提交的源码归档，只提取其中的 `data/` 目录；
 - 校验 `map.json`、`regions/`、`keywords/` 后，在 `/opt` 下的临时目录就绪后原子替换 `/opt/GoogleNotCN`；

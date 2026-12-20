@@ -25,7 +25,7 @@ import (
 const (
 	DefaultAPIBase     = "https://api.github.com"
 	DefaultArchiveBase = "https://codeload.github.com"
-	DefaultRepo        = "hotyue/IP-Sentinel"
+	DefaultRepo        = "JJFLYCLOUD/GoogleNotCN"
 
 	SyncInterval      = 24 * time.Hour
 	maxArchiveBytes   = 32 << 20
@@ -50,8 +50,8 @@ type SyncResult struct {
 	Files       int
 }
 
-// Syncer mirrors the data/ directory of IP-Sentinel into Root. The full data
-// tree is fetched as one tarball and swapped atomically.
+// Syncer mirrors the data/ directory of this project's repository into Root.
+// The full data tree is fetched as one tarball and swapped atomically.
 type Syncer struct {
 	Root        string
 	StateDir    string
